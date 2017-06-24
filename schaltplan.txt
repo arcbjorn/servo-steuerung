@@ -1,0 +1,53 @@
+Servo Steuerung - Schaltplan
+=============================
+
+Komponenten:
+- Arduino Uno
+- Servo Motor (SG90 oder ähnlich, 5V)
+- Potentiometer 10kΩ
+- Taster
+- 10kΩ Pull-Down Widerstand
+- OLED Display 128x64 (I2C, SSD1306)
+- Steckbrett
+- Jumper-Kabel
+- Externe 5V Stromversorgung (optional, für schwere Lasten)
+
+Verbindungen:
+-------------
+
+Servo Motor:
+  Braun/Schwarz (GND) ------- GND (Arduino)
+  Rot (VCC)          ------- 5V (Arduino)
+  Orange/Gelb (Signal) ------ Pin 9 (Arduino)
+
+Potentiometer:
+  Pin 1 (links)  ------- GND (Arduino)
+  Pin 2 (Mitte)  ------- A0 (Arduino)
+  Pin 3 (rechts) ------- 5V (Arduino)
+
+Taster:
+  Pin 2 (Arduino) ------- Taster ------- 5V
+                             |
+                        10kΩ Widerstand
+                             |
+                            GND
+
+OLED Display (I2C):
+  VCC ------- 5V (Arduino)
+  GND ------- GND (Arduino)
+  SDA ------- A4 (Arduino)
+  SCL ------- A5 (Arduino)
+
+Wichtige Hinweise:
+------------------
+- Servo-Motoren können hohen Strom ziehen!
+- Bei mehreren Servos: Externe 5V Stromversorgung verwenden
+- Gemeinsame GND-Verbindung zwischen Arduino und externer Versorgung
+- SG90 zieht bis zu 500mA bei Last
+- OLED I2C-Adresse ist normalerweise 0x3C
+
+Stromversorgung bei mehreren Servos:
+------------------------------------
+  Externe 5V Netzteil (+) ------- Servo VCC
+  Externe 5V Netzteil (-) ------- GND (gemeinsam mit Arduino)
+  Arduino Pin 9 ------- Servo Signal
